@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as PropertiesRouteImport } from './routes/properties'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as PropertyIdRouteImport } from './routes/property.$id'
+import { Route as PropgeniusIndexRouteImport } from './routes/propgenius.index'
+import { Route as PropgeniusPropertyIdRouteImport } from './routes/propgenius.$propertyId'
+import { Route as PropwireIndexRouteImport } from './routes/propwire.index'
+import { Route as PropwirePropertyIdRouteImport } from './routes/propwire.$propertyId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PropertiesRoute = PropertiesRouteImport.update({
+  id: '/properties',
+  path: '/properties',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PropertyIdRoute = PropertyIdRouteImport.update({
+  id: '/property/$id',
+  path: '/property/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PropgeniusIndexRoute = PropgeniusIndexRouteImport.update({
+  id: '/propgenius/',
+  path: '/propgenius/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PropgeniusPropertyIdRoute = PropgeniusPropertyIdRouteImport.update({
+  id: '/propgenius/$propertyId',
+  path: '/propgenius/$propertyId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PropwireIndexRoute = PropwireIndexRouteImport.update({
+  id: '/propwire/',
+  path: '/propwire/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PropwirePropertyIdRoute = PropwirePropertyIdRouteImport.update({
+  id: '/propwire/$propertyId',
+  path: '/propwire/$propertyId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/login': typeof LoginRoute
+  '/properties': typeof PropertiesRoute
+  '/register': typeof RegisterRoute
+  '/property/$id': typeof PropertyIdRoute
+  '/propgenius/$propertyId': typeof PropgeniusPropertyIdRoute
+  '/propwire/$propertyId': typeof PropwirePropertyIdRoute
+  '/propgenius/': typeof PropgeniusIndexRoute
+  '/propwire/': typeof PropwireIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/login': typeof LoginRoute
+  '/properties': typeof PropertiesRoute
+  '/register': typeof RegisterRoute
+  '/property/$id': typeof PropertyIdRoute
+  '/propgenius/$propertyId': typeof PropgeniusPropertyIdRoute
+  '/propwire/$propertyId': typeof PropwirePropertyIdRoute
+  '/propgenius': typeof PropgeniusIndexRoute
+  '/propwire': typeof PropwireIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/login': typeof LoginRoute
+  '/properties': typeof PropertiesRoute
+  '/register': typeof RegisterRoute
+  '/property/$id': typeof PropertyIdRoute
+  '/propgenius/$propertyId': typeof PropgeniusPropertyIdRoute
+  '/propwire/$propertyId': typeof PropwirePropertyIdRoute
+  '/propgenius/': typeof PropgeniusIndexRoute
+  '/propwire/': typeof PropwireIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/dashboard'
+    | '/login'
+    | '/properties'
+    | '/register'
+    | '/property/$id'
+    | '/propgenius/$propertyId'
+    | '/propwire/$propertyId'
+    | '/propgenius/'
+    | '/propwire/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/dashboard'
+    | '/login'
+    | '/properties'
+    | '/register'
+    | '/property/$id'
+    | '/propgenius/$propertyId'
+    | '/propwire/$propertyId'
+    | '/propgenius'
+    | '/propwire'
+  id:
+    | '__root__'
+    | '/'
+    | '/dashboard'
+    | '/login'
+    | '/properties'
+    | '/register'
+    | '/property/$id'
+    | '/propgenius/$propertyId'
+    | '/propwire/$propertyId'
+    | '/propgenius/'
+    | '/propwire/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DashboardRoute: typeof DashboardRoute
+  LoginRoute: typeof LoginRoute
+  PropertiesRoute: typeof PropertiesRoute
+  RegisterRoute: typeof RegisterRoute
+  PropertyIdRoute: typeof PropertyIdRoute
+  PropgeniusPropertyIdRoute: typeof PropgeniusPropertyIdRoute
+  PropwirePropertyIdRoute: typeof PropwirePropertyIdRoute
+  PropgeniusIndexRoute: typeof PropgeniusIndexRoute
+  PropwireIndexRoute: typeof PropwireIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/properties': {
+      id: '/properties'
+      path: '/properties'
+      fullPath: '/properties'
+      preLoaderRoute: typeof PropertiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/property/$id': {
+      id: '/property/$id'
+      path: '/property/$id'
+      fullPath: '/property/$id'
+      preLoaderRoute: typeof PropertyIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/propgenius/': {
+      id: '/propgenius/'
+      path: '/propgenius'
+      fullPath: '/propgenius/'
+      preLoaderRoute: typeof PropgeniusIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/propgenius/$propertyId': {
+      id: '/propgenius/$propertyId'
+      path: '/propgenius/$propertyId'
+      fullPath: '/propgenius/$propertyId'
+      preLoaderRoute: typeof PropgeniusPropertyIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/propwire/': {
+      id: '/propwire/'
+      path: '/propwire'
+      fullPath: '/propwire/'
+      preLoaderRoute: typeof PropwireIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/propwire/$propertyId': {
+      id: '/propwire/$propertyId'
+      path: '/propwire/$propertyId'
+      fullPath: '/propwire/$propertyId'
+      preLoaderRoute: typeof PropwirePropertyIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DashboardRoute: DashboardRoute,
+  LoginRoute: LoginRoute,
+  PropertiesRoute: PropertiesRoute,
+  RegisterRoute: RegisterRoute,
+  PropertyIdRoute: PropertyIdRoute,
+  PropgeniusPropertyIdRoute: PropgeniusPropertyIdRoute,
+  PropwirePropertyIdRoute: PropwirePropertyIdRoute,
+  PropgeniusIndexRoute: PropgeniusIndexRoute,
+  PropwireIndexRoute: PropwireIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
