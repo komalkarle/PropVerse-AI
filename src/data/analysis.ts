@@ -62,7 +62,7 @@ export function mockPropGenius(p: Property): PropGeniusResult {
   ];
   const locationScore = Math.round(factors.reduce((a, f) => a + f.score, 0) / factors.length);
   const insights: PropGeniusResult["insights"] = [
-    { text: factors[1].score >= 75 ? "Good public transport accessibility" : "Moderate public transport access — metro within walking distance is limited", tone: factors[1].score >= 75 ? "positive" : "neutral" },
+    { text: factors[1]!.score >= 75 ? "Good public transport accessibility" : "Moderate public transport access — metro within walking distance is limited", tone: factors[1]!.score >= 75 ? "positive" : "neutral" },
     { text: "Strong commercial activity nearby", tone: "positive" },
     { text: "Good availability of essential services", tone: "positive" },
     { text: "Suitable surrounding business ecosystem", tone: "positive" },

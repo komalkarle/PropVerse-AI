@@ -111,7 +111,7 @@ export function PropGeniusCard({ data }: { data: PropGeniusResult }) {
         <div className="space-y-6">
           <div className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
             {data.nearby.filter((n) => n.key !== "bus").map((n) => {
-              const Icon = NEARBY_ICONS[n.key];
+              const Icon = NEARBY_ICONS[n.key] ?? MapPinned;
               return (
                 <div key={n.key} className="flex items-center gap-2.5">
                   <Icon className="size-4 text-genius" />

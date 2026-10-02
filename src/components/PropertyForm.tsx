@@ -9,7 +9,7 @@ import type { PropertyInput } from "@/services/api";
 
 const sel = "h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm";
 
-export function PropertyForm({ initial, onSubmit, onCancel }: { initial?: Property; onSubmit: (d: PropertyInput) => void; onCancel: () => void }) {
+export function PropertyForm({ initial, onSubmit, onCancel }: { initial?: Property | undefined; onSubmit: (d: PropertyInput) => void; onCancel: () => void }) {
   const [amen, setAmen] = useState<string[]>(initial?.amenities ?? []);
   const [files, setFiles] = useState<string[]>([]);
 
@@ -25,7 +25,7 @@ export function PropertyForm({ initial, onSubmit, onCancel }: { initial?: Proper
       bathrooms: initial?.bathrooms ?? 1, parking: initial?.parking ?? 1, furnishing: initial?.furnishing ?? "Unfurnished",
       amenities: amen, description: s("description"),
       images: files.length ? files : initial?.images ?? [IMAGE_POOL.office, IMAGE_POOL.tower, IMAGE_POOL.retail],
-      status: initial?.status, views: initial?.views,
+      ...(initial?.status ? { status: initial.status } : {}), ...(initial?.views != null ? { views: initial.views } : {}),
     });
   }
 

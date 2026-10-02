@@ -109,7 +109,7 @@ function PropertiesPage() {
   );
 }
 
-function FilterSelect({ label, value, options, all, onChange }: { label: string; value?: string; options: readonly string[]; all: string; onChange: (v?: string) => void }) {
+function FilterSelect({ label, value, options, all, onChange }: { label: string; value: string | undefined; options: readonly string[]; all: string; onChange: (v: string | undefined) => void }) {
   return (
     <div className="space-y-1.5">
       <Label className="text-xs">{label}</Label>
