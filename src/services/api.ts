@@ -5,7 +5,7 @@ import { queryOptions } from "@tanstack/react-query";
 import { seedProperties, type Property } from "@/data/properties";
 import { mockPropGenius, mockPropWire, type PropGeniusResult, type PropWireResult } from "@/data/analysis";
 
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "";
+export const API_BASE_URL = import.meta.env["VITE_API_BASE_URL"] ?? "";
 
 let store: Property[] = [...seedProperties];
 const delay = (ms = 150) => new Promise((r) => setTimeout(r, ms));

@@ -50,7 +50,7 @@ export function RegisterForm() {
       <form className="space-y-4" onSubmit={(e) => {
         e.preventDefault();
         const f = new FormData(e.currentTarget);
-        if (f.get("password") !== f.get("confirm")) return toast.error("Passwords don't match.");
+        if (f.get("password") !== f.get("confirm")) { toast.error("Passwords do not match."); return; }
         toast.info("Registration is a preview — accounts aren't connected yet.");
       }}>
         <Field id="name" label="Full name" />
