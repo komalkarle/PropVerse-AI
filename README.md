@@ -1,16 +1,6 @@
-# Exact Screenshot
+# PropVerse AI
 
-Implement exactly the screenshot and nothing else
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/31369e5e-c849-4c74-9c1c-4c5c05bc35a8).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+Commercial real estate intelligence for discovering properties and making smarter investment decisions.
 
 ## Development
 
