@@ -1,6 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
-import { Building2, Eye, LayoutDashboard, Pencil, Plus, Trash2, Settings, Heart } from "lucide-react";
+import {
+  Building2,
+  Eye,
+  LayoutDashboard,
+  Pencil,
+  Plus,
+  Trash2,
+  Settings,
+  Heart,
+} from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -8,14 +17,23 @@ import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { PropertyForm } from "@/components/PropertyForm";
 import { formatPrice, type Property } from "@/data/properties";
-import { createProperty, deleteProperty, propertiesQuery, updateProperty, type PropertyInput } from "@/services/api";
+import {
+  createProperty,
+  deleteProperty,
+  propertiesQuery,
+  updateProperty,
+  type PropertyInput,
+} from "@/services/api";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
     meta: [
       { title: "Owner Dashboard — PropVerse AI" },
-      { name: "description", content: "Manage your commercial property listings, status and views." },
+      {
+        name: "description",
+        content: "Manage your commercial property listings, status and views.",
+      },
       { property: "og:title", content: "Owner Dashboard — PropVerse AI" },
       { property: "og:description", content: "Add, edit and track your property listings." },
     ],
@@ -32,11 +50,29 @@ function DashboardSidebar() {
   ];
   return (
     <aside className="surface h-fit p-3">
-      {items.map((i) => (
-        <div key={i.label} className={cn("flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium", i.active ? "bg-primary-soft text-primary" : "text-muted-foreground")}>
-          <i.icon className="size-4" />{i.label}
-        </div>
-      ))}
+      {items.map((i) =>
+        i.label === "Saved" ? (
+          <Link
+            key={i.label}
+            to="/profile"
+            className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-secondary"
+          >
+            <i.icon className="size-4" />
+            Saved properties
+          </Link>
+        ) : (
+          <div
+            key={i.label}
+            className={cn(
+              "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium",
+              i.active ? "bg-primary-soft text-primary" : "text-muted-foreground",
+            )}
+          >
+            <i.icon className="size-4" />
+            {i.label}
+          </div>
+        ),
+      )}
     </aside>
   );
 }
@@ -55,19 +91,32 @@ function Dashboard() {
   const refresh = () => qc.invalidateQueries({ queryKey: ["properties"] });
 
   async function save(d: PropertyInput) {
-    if (editing) { await updateProperty(editing.id, d); toast.success("Listing updated"); }
-    else { await createProperty(d); toast.success("Listing added — pending review"); }
-    setOpen(false); setEditing(null); refresh();
+    if (editing) {
+      await updateProperty(editing.id, d);
+      toast.success("Listing updated");
+    } else {
+      await createProperty(d);
+      toast.success("Listing added — pending review");
+    }
+    setOpen(false);
+    setEditing(null);
+    refresh();
   }
   async function remove(p: Property) {
     if (!confirm(`Delete "${p.title}"?`)) return;
-    await deleteProperty(p.id); toast.success("Listing deleted"); refresh();
+    await deleteProperty(p.id);
+    toast.success("Listing deleted");
+    refresh();
   }
 
   const totalViews = data.reduce((a, p) => a + (p.views ?? 0), 0);
   const stats = [
     { label: "Listings", value: data.length, icon: Building2 },
-    { label: "Active", value: data.filter((p) => p.status === "Active").length, icon: LayoutDashboard },
+    {
+      label: "Active",
+      value: data.filter((p) => p.status === "Active").length,
+      icon: LayoutDashboard,
+    },
     { label: "Total views", value: totalViews.toLocaleString("en-IN"), icon: Eye },
   ];
 
@@ -76,9 +125,18 @@ function Dashboard() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold">Owner dashboard</h1>
-          <p className="mt-1 text-muted-foreground">Manage your listings. Changes are kept for this session only.</p>
+          <p className="mt-1 text-muted-foreground">
+            Manage your listings. Changes are kept for this session only.
+          </p>
         </div>
-        <Button onClick={() => { setEditing(null); setOpen(true); }}><Plus className="size-4" /> Add Property</Button>
+        <Button
+          onClick={() => {
+            setEditing(null);
+            setOpen(true);
+          }}
+        >
+          <Plus className="size-4" /> Add Property
+        </Button>
       </div>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[220px_1fr]">
@@ -96,16 +154,46 @@ function Dashboard() {
           <div className="surface divide-y">
             {data.map((p) => (
               <div key={p.id} className="flex flex-wrap items-center gap-4 p-4">
-                <img src={p.images[0]} alt="" loading="lazy" className="size-16 rounded-lg object-cover" />
+                <img
+                  src={p.images[0]}
+                  alt=""
+                  loading="lazy"
+                  className="size-16 rounded-lg object-cover"
+                />
                 <div className="min-w-0 flex-1">
-                  <Link to="/property/$id" params={{ id: p.id }} className="block truncate font-semibold hover:text-primary">{p.title}</Link>
-                  <div className="text-sm text-muted-foreground">{p.locality} · {formatPrice(p)}</div>
+                  <Link
+                    to="/property/$id"
+                    params={{ id: p.id }}
+                    className="block truncate font-semibold hover:text-primary"
+                  >
+                    {p.title}
+                  </Link>
+                  <div className="text-sm text-muted-foreground">
+                    {p.locality} · {formatPrice(p)}
+                  </div>
                 </div>
-                <Badge className={cn("hover:opacity-100", statusTone[p.status ?? "Pending"])}>{p.status ?? "Pending"}</Badge>
-                <div className="flex w-20 items-center gap-1 text-sm text-muted-foreground"><Eye className="size-4" />{p.views ?? 0}</div>
+                <Badge className={cn("hover:opacity-100", statusTone[p.status ?? "Pending"])}>
+                  {p.status ?? "Pending"}
+                </Badge>
+                <div className="flex w-20 items-center gap-1 text-sm text-muted-foreground">
+                  <Eye className="size-4" />
+                  {p.views ?? 0}
+                </div>
                 <div className="flex gap-1">
-                  <Button size="icon" variant="ghost" aria-label="Edit" onClick={() => { setEditing(p); setOpen(true); }}><Pencil className="size-4" /></Button>
-                  <Button size="icon" variant="ghost" aria-label="Delete" onClick={() => remove(p)}><Trash2 className="size-4 text-destructive" /></Button>
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    aria-label="Edit"
+                    onClick={() => {
+                      setEditing(p);
+                      setOpen(true);
+                    }}
+                  >
+                    <Pencil className="size-4" />
+                  </Button>
+                  <Button size="icon" variant="ghost" aria-label="Delete" onClick={() => remove(p)}>
+                    <Trash2 className="size-4 text-destructive" />
+                  </Button>
                 </div>
               </div>
             ))}
@@ -113,10 +201,23 @@ function Dashboard() {
         </div>
       </div>
 
-      <Dialog open={open} onOpenChange={(o) => { setOpen(o); if (!o) setEditing(null); }}>
+      <Dialog
+        open={open}
+        onOpenChange={(o) => {
+          setOpen(o);
+          if (!o) setEditing(null);
+        }}
+      >
         <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
-          <DialogHeader><DialogTitle>{editing ? "Edit property" : "Add property"}</DialogTitle></DialogHeader>
-          <PropertyForm key={editing?.id ?? "new"} initial={editing ?? undefined} onSubmit={save} onCancel={() => setOpen(false)} />
+          <DialogHeader>
+            <DialogTitle>{editing ? "Edit property" : "Add property"}</DialogTitle>
+          </DialogHeader>
+          <PropertyForm
+            key={editing?.id ?? "new"}
+            initial={editing ?? undefined}
+            onSubmit={save}
+            onCancel={() => setOpen(false)}
+          />
         </DialogContent>
       </Dialog>
     </div>
